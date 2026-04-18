@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insecure Notes App</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Insecure Notes App</h1>
+      <nav>
+        <a href="/">Home</a>
+        <% if (user) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Logout</a>
+        <% } else { %>
+        <a href="/login">Login</a>
+        <% } %>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Project Purpose</h2>
+      <p>
+        This app is intentionally vulnerable for secure coding practice and peer
+        review.
+      </p>
+
+      <h3>Recent Notes</h3>
+      <% if (notes.length === 0) { %>
+      <p>No notes yet.</p>
+      <% } %>
+
+      <% notes.forEach(function(n) { %>
+      <div class="note">
+        <strong><%= n.owner %>:</strong>
+        <div><%- n.note %></div>
+      </div>
+      <% }) %>
+    </main>
+  </body>
+</html>

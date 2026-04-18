@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Logout</a>
+      </nav>
+    </header>
+
+    <main>
+      <p>Logged in as <strong><%= user.username %></strong> (<%= user.role %>).</p>
+
+      <h2>Create Note</h2>
+      <form method="POST" action="/notes">
+        <textarea name="note" rows="4" placeholder="Write anything..."></textarea>
+        <button type="submit">Save Note</button>
+      </form>
+
+      <h2>Ping Utility</h2>
+      <form method="GET" action="/ping">
+        <label for="host">Host</label>
+        <input id="host" name="host" placeholder="example.com" />
+        <button type="submit">Run Ping</button>
+      </form>
+
+      <h2>Notes</h2>
+      <% if (notes.length === 0) { %>
+      <p>No notes yet.</p>
+      <% } %>
+      <% notes.forEach(function(n) { %>
+      <div class="note">
+        <strong><%= n.owner %>:</strong>
+        <div><%- n.note %></div>
+      </div>
+      <% }) %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "secure-coding-final-insecure-notes",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable training app for secure coding final assignment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "lint": "eslint .",
+    "scan:npm-audit": "npm audit --audit-level=moderate",
+    "scan:eslint-security": "eslint .",
+    "scan:local": "npm run scan:npm-audit && npm run scan:eslint-security"
+  },
+  "keywords": [
+    "secure-coding",
+    "owasp",
+    "training"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-plugin-security": "^3.0.1"
+  }
+}
