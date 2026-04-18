@@ -45,6 +45,33 @@ npm start
 6. Finalize the report in `SECURITY_AUDIT_REPORT.md`.
 7. Export to PDF and submit to Dropbox.
 
+## Collaborator and peer review workflow
+
+1. In GitHub, open Settings > Collaborators and add at least one classmate.
+2. Share the repository URL and the template in `PEER_REVIEW_REQUEST_TEMPLATE.md`.
+3. Ask reviewer to open a PR and comment directly on vulnerable code lines.
+4. Ask reviewer to include OWASP category and risk level in comments.
+5. Keep the PR unmerged for face-to-face assessment evidence.
+
+## Create assignment PR without merge
+
+1. Push branch `final-assignment` to origin.
+2. Open Pull requests > New pull request.
+3. Base branch: `main`.
+4. Compare branch: `final-assignment`.
+5. Title suggestion: `Final Assignment Submission - Security Review Evidence`.
+6. Submit PR and do not merge.
+
+## Instructor demonstration evidence checklist
+
+- Commit history visible in GitHub
+- Collaborator added in repository settings
+- Peer review PR with inline comments
+- Security CI workflow run result
+- ZAP Baseline workflow run result
+- Local terminal scan output (`npm run scan:local`)
+- Final PDF version of security audit report
+
 ## Suggested Git commands
 
 ```bash
